@@ -287,7 +287,7 @@ function finish() {
   mode = 'over'; const n = S.floors.length, best = n > save.best, had = save.best; if (best) save.best = n; keep(); S.roof = { t: clock, b: top().b }; pic(B[top().b].id + '/roof');
   $('score').textContent = n + '층'; $('new').hidden = $('br').hidden = !best || !had; $('note').textContent = best ? (had ? `지난 최고 ${had}층` : '첫 기록이에요') : `최고 ${save.best}층`;
   $('done').textContent = [S.done.length ? `건물 ${S.done.length}채 완공` : '다섯 층을 쌓으면 건물이 완공돼요', S.exact ? `딱 맞음 ${S.exact}번` : '', S.run > 1 ? `연속 ${S.run}번` : ''].filter(Boolean).join(' · '); $('live').textContent = `${n}층에서 끝났어요`; if (WITH) scored(n);
-  setTimeout(() => { if (mode === 'over') { enter(); show('end'); S.shown = clock; $('again').focus({ preventScroll: true }); } }, 900);
+  setTimeout(() => { if (mode === 'over') { enter(); show('end'); S.shown = clock; ($('join').hidden || WITH ? $('again') : $('join').lastElementChild).focus({ preventScroll: true }); } }, 900);
 }
 function say(text, color, len = .9) { words = [{ text, color, len, t: clock }]; }
 function burst(x0, x1, y, n = 12) { if (calm.matches) return; for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; petals.push({ x: s > 0 ? x1 : x0, y: y + Math.random() * FH, vx: s * (40 + Math.random() * 130), vy: 40 + Math.random() * 120, a: Math.random() * 6, t: clock, len: 1 + Math.random() * .6 }); } }
@@ -312,15 +312,21 @@ async function ask(fn, args = {}) {
   const t = await r.text(); let v = null; try { v = JSON.parse(t); } catch { } if (!r.ok) throw Object.assign(Error(v?.message ?? fn), { refused: r.status < 500 }); return v;
 }
 const place = (text, button = '순위표') => { $('join').hidden = true; $('rank').hidden = false; $('place').textContent = text; $('ranking2').textContent = button; };
-async function enter() { // 끝난 판을 순위표에 올린다. 별명이 없으면 먼저 묻는다
+function enter() { // 판이 끝날 때마다 별명을 묻고, 올리기를 누르면 send()가 올린다
   if (WITH) return record();
-  const s = S, n = s.floors.length; $('join').hidden = $('rank').hidden = true; if (!online()) return; if (!save.name) { $('join').hidden = false; return; }
-  place('순위 확인 중'); let b, id = null;
+  $('rank').hidden = true; $('join').hidden = !online(); $('nick').value = save.name ?? '';
+}
+async function send() {
+  const s = S, n = s.floors.length; place('순위 확인 중'); $('again').focus({ preventScroll: true }); let b, id = null;
   try { id = await s.ticket; if (id) b = await ask('submit', { p_run: id, p_player: me(), p_name: save.name, p_floors: n, p_hero: save.hero }).catch(e => { if (e.refused) return ask('board', { p_player: me() }); throw e; }); } catch { }
   if (S !== s || mode !== 'over') return; s.again = !b && !!id;
   if (b?.me) place(b.me.floors === n ? `${b.total}명 중 ${b.me.rank}위` : `내 최고 ${b.me.floors}층 · ${b.total}명 중 ${b.me.rank}위`); else place('순위표에 연결하지 못했어요', s.again ? '다시 올리기' : '순위표');
 }
-const named = v => { const n = v.trim().slice(0, 10); if (n) { save.name = n; keep(); } return n; };
+const named = (v, move) => { // 이 기기에서 쓴 별명마다 번호를 따로 둔다. 다른 별명으로 올리면 다른 사람, move면 지금 사람의 별명만 바꾼다
+  const n = v.trim().slice(0, 10), ids = save.ids ??= {}; if (!n) return n; if (save.name) ids[save.name] ??= me();
+  if (move) delete ids[save.name]; else save.id = Object.hasOwn(ids, n) ? ids[n] : save.name ? uid() : me();
+  save.name = n; ids[n] = me(); keep(); return n;
+};
 const row = (n, t, c) => { const li = document.createElement('li'), a = document.createElement('b'), s = document.createElement('span'), f = document.createElement('i'), u = document.createElement('u'), h = HEROES.find(h => h[0] === t.hero) ?? HEROES[0]; li.className = c; u.className = 'f-' + h[0]; u.role = 'img'; u.ariaLabel = h[1]; a.textContent = n + '위'; s.textContent = t.name; f.textContent = t.floors + '층'; li.append(a, u, s, f); return li; };
 function ranks(load) { // load: 순위표를 가져올 약속
   $('ranks').open || $('ranks').showModal(); $('ranks').scrollTop = 0; $('total').textContent = '불러오는 중'; $('retry').hidden = $('rename').hidden = true; $('tops').replaceChildren();
@@ -513,8 +519,8 @@ addEventListener('keydown', e => {
 addEventListener('contextmenu', e => e.target === cv && e.preventDefault()); document.addEventListener('visibilitychange', () => document.hidden && pause()); addEventListener('blur', pause);
 const mute = () => { save.mute = !save.mute; keep(); wake(); labels(); play.exact(3); };
 $('start').onclick = start; $('again').onclick = () => clock - S.shown > .4 && start(); /* 연타하다 바로 다시 시작되지 않게 */ $('stop').onclick = pause; $('resume').onclick = resume; $('quit').onclick = $('back').onclick = home; $('open').onclick = $('open2').onclick = book; $('close').onclick = () => $('book').close(); $('sound').onclick = mute; $('sound2').onclick = e => { mute(); e.currentTarget.blur(); };
-$('ranking').onclick = $('retry').onclick = () => ranks(); $('ranking2').onclick = () => S.again ? enter() : ranks(); $('close2').onclick = () => $('ranks').close();
-$('join').onsubmit = e => { e.preventDefault(); if (WITH) { who.name = $('nick').value.trim().slice(0, 10); if (who.name) record(); } else if (named($('nick').value)) enter(); }; $('rename').onsubmit = e => { e.preventDefault(); const n = named($('nick2').value); if (n) ranks(ask('rename', { p_player: me(), p_name: n })); };
+$('ranking').onclick = $('retry').onclick = () => ranks(); $('ranking2').onclick = () => S.again ? (S.again = false, WITH ? enter() : send()) : ranks(); $('close2').onclick = () => $('ranks').close();
+$('join').onsubmit = e => { e.preventDefault(); if (WITH) { who.name = $('nick').value.trim().slice(0, 10); if (who.name) record(); } else if (named($('nick').value)) send(); }; $('rename').onsubmit = e => { e.preventDefault(); const n = named($('nick2').value, true); if (n) ranks(ask('rename', { p_player: me(), p_name: n })); };
 $('copy').onclick = async () => { const s = `선문 캠퍼스 쌓기 ${S.floors.length}층` + (S.done.length ? ` · 완공 ${S.done.map(b => B[b].name).join(', ')}` : ''); let ok = true; try { await navigator.clipboard.writeText(s); } catch { ok = false; } $('copy').textContent = ok ? '복사했어요' : '복사 안 됨'; setTimeout(() => $('copy').textContent = '기록 복사', 1600); };
 const choose = id => { save.hero = HEROES.some(h => h[0] === id) ? id : 'haedal'; for (const p of ['stand', 'wave', 'jump']) pic(`mascot/${save.hero}-${p}`); document.querySelectorAll('#pick button').forEach(b => { const on = b.dataset.id === save.hero; b.ariaChecked = on; b.tabIndex = on ? 0 : -1; }); };
 document.head.append(Object.assign(document.createElement('style'), { textContent: HEROES.map(h => `.f-${h[0]}{background-image:url(${url(`mascot/${h[0]}-stand`)})!important}`).join('') })); // 순위표 얼굴
