@@ -80,10 +80,15 @@ dialog h2{font:400 26px/1.2 var(--title);margin:0}
 #ranks p{margin:0}
 #ranks .name button{background:var(--brick);color:var(--cream)}
 #tops{list-style:none;margin:0;padding:0}
-#tops li{display:grid;grid-template-columns:3.2em 1fr auto;align-items:baseline;gap:8px;padding:10px 12px;border-bottom:2px solid #eadfca;font-weight:600}
+#tops li{display:grid;grid-template-columns:3em 40px 1fr auto;align-items:center;gap:10px;padding:7px 12px;border-bottom:2px solid #eadfca;font-weight:600}
 #tops b,#tops i{font:400 19px/1.2 var(--title);font-variant-numeric:tabular-nums}#tops span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tops li.top b{color:var(--brick);font-size:24px}
-#tops li.me{background:var(--sun);border-radius:10px;border-color:transparent}
+#tops u{width:40px;aspect-ratio:1;border-radius:50%;background:#fff 50% 38%/142% auto no-repeat;box-shadow:0 0 0 2px #e3d3b5}
+#tops li.top{grid-template-columns:2.8em 64px 1fr auto;gap:14px;margin-bottom:8px;padding:10px 14px;border:0;border-radius:16px;background:var(--tint)}
+#tops li.top u{width:64px;box-shadow:0 0 0 4px var(--metal)}#tops li.top b,#tops li.top i{font-size:25px}#tops li.top span{font-size:19px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+#tops .r1{--tint:#ffe08a;--metal:#d99a1c}#tops .r2{--tint:#dfe5ec;--metal:#8f9db0}#tops .r3{--tint:#f2cfb0;--metal:#b56a35}
+#tops li.r1{grid-template-columns:2.8em 80px 1fr auto}#tops li.r1 u{width:80px}#tops li.r1 b,#tops li.r1 i{font-size:30px}#tops li.r1 span{font-size:21px}
+@media(max-width:480px){#tops li.top{gap:11px;padding-inline:12px}#tops li.r1{grid-template-columns:2.8em 70px 1fr auto}#tops li.r1 u{width:70px}#tops li.r1 b,#tops li.r1 i{font-size:27px}#tops li.top span{font-size:17px}}
+#tops li.me{box-shadow:inset 0 0 0 3px var(--brick);border-radius:16px;border-color:transparent}#tops li.me:not(.top){background:#ffedb8}
 #tops li.far{margin-top:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -248,7 +253,7 @@ const place = (text, button = '순위표') => { $('join').hidden = true; $('rank
 async function enter() { // 끝난 판을 순위표에 올린다. 별명이 없으면 먼저 묻는다
   const s = S, n = s.floors.length; $('join').hidden = $('rank').hidden = true; if (!online()) return; if (!save.name) { $('join').hidden = false; return; }
   place('순위 확인 중'); let b, id = null;
-  try { id = await s.ticket; if (id) b = await ask('submit', { p_run: id, p_player: me(), p_name: save.name, p_floors: n }).catch(e => { if (e.refused) return ask('board', { p_player: me() }); throw e; }); } catch { }
+  try { id = await s.ticket; if (id) b = await ask('submit', { p_run: id, p_player: me(), p_name: save.name, p_floors: n, p_hero: save.hero }).catch(e => { if (e.refused) return ask('board', { p_player: me() }); throw e; }); } catch { }
   if (S !== s || mode !== 'over') return; s.again = !b && !!id;
   if (b?.me) place(b.me.floors === n ? `${b.total}명 중 ${b.me.rank}위` : `내 최고 ${b.me.floors}층 · ${b.total}명 중 ${b.me.rank}위`); else place('순위표에 연결하지 못했어요', s.again ? '다시 올리기' : '순위표');
 }
@@ -256,8 +261,8 @@ const named = v => { const n = v.trim().slice(0, 10); if (n) { save.name = n; ke
 function ranks(load) { // load: 순위표를 가져올 약속
   $('ranks').open || $('ranks').showModal(); $('ranks').scrollTop = 0; $('total').textContent = '불러오는 중'; $('retry').hidden = $('rename').hidden = true; $('tops').replaceChildren();
   (load ?? ask('board', { p_player: me() })).then(b => {
-    const row = (n, t, c) => { const li = document.createElement('li'), a = document.createElement('b'), s = document.createElement('span'), f = document.createElement('i'); li.className = c; a.textContent = n + '위'; s.textContent = t.name; f.textContent = t.floors + '층'; li.append(a, s, f); return li; };
-    $('tops').replaceChildren(...b.top.map((t, i) => row(i + 1, t, (i < 3 ? 'top ' : '') + (t.me ? 'me' : ''))), ...(b.me && !b.top.some(t => t.me) ? [row(b.me.rank, b.me, 'me far')] : []));
+    const row = (n, t, c) => { const li = document.createElement('li'), a = document.createElement('b'), s = document.createElement('span'), f = document.createElement('i'), u = document.createElement('u'), h = HEROES.find(h => h[0] === t.hero) ?? HEROES[0]; li.className = c; u.className = 'f-' + h[0]; u.role = 'img'; u.ariaLabel = h[1]; a.textContent = n + '위'; s.textContent = t.name; f.textContent = t.floors + '층'; li.append(a, u, s, f); return li; };
+    $('tops').replaceChildren(...b.top.map((t, i) => row(i + 1, t, (i < 3 ? `top r${i + 1} ` : '') + (t.me ? 'me' : ''))), ...(b.me && !b.top.some(t => t.me) ? [row(b.me.rank, b.me, 'me far')] : []));
     $('total').textContent = b.me ? `${b.total}명 중 나는 ${b.me.rank}위` : b.total ? `${b.total}명이 쌓았어요` : '아직 기록이 없어요. 첫 번째로 이름을 올려 보세요.'; $('rename').hidden = !b.me; if (b.me) $('nick2').value = b.me.name;
   }).catch(() => { $('total').textContent = '순위표에 연결하지 못했어요'; $('retry').hidden = false; });
 }
@@ -363,6 +368,7 @@ $('ranking').onclick = $('retry').onclick = () => ranks(); $('ranking2').onclick
 $('join').onsubmit = e => { e.preventDefault(); if (named($('nick').value)) enter(); }; $('rename').onsubmit = e => { e.preventDefault(); const n = named($('nick2').value); if (n) ranks(ask('rename', { p_player: me(), p_name: n })); };
 $('copy').onclick = async () => { const s = `선문 캠퍼스 쌓기 ${S.floors.length}층` + (S.done.length ? ` · 완공 ${S.done.map(b => B[b].name).join(', ')}` : ''); let ok = true; try { await navigator.clipboard.writeText(s); } catch { ok = false; } $('copy').textContent = ok ? '복사했어요' : '복사 안 됨'; setTimeout(() => $('copy').textContent = '기록 복사', 1600); };
 const choose = id => { save.hero = HEROES.some(h => h[0] === id) ? id : 'haedal'; for (const p of ['stand', 'wave', 'jump']) pic(`mascot/${save.hero}-${p}`); document.querySelectorAll('#pick button').forEach(b => { const on = b.dataset.id === save.hero; b.ariaChecked = on; b.tabIndex = on ? 0 : -1; }); };
+document.head.append(Object.assign(document.createElement('style'), { textContent: HEROES.map(h => `.f-${h[0]}{background-image:url(${url(`mascot/${h[0]}-stand`)})!important}`).join('') })); // 순위표 얼굴
 $('pick').append(...HEROES.map(([id, name]) => { const b = document.createElement('button'), i = Object.assign(new Image(), { alt: '', src: url(`mascot/${id}-stand`) }); b.dataset.id = id; b.setAttribute('role', 'radio'); b.append(i, name); b.onclick = () => { choose(id); keep(); hopTo(); }; return b; }));
 $('pick').onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); const i = HEROES.findIndex(h => h[0] === save.hero), b = $('pick').children[(i + k + 5) % 5]; b.click(); b.focus(); };
 
