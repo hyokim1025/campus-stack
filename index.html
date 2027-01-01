@@ -40,7 +40,7 @@ h1{font-size:clamp(40px,min(12vw,9vh),68px)}
 #hud{position:fixed;inset:0 0 auto;padding:max(18px,env(safe-area-inset-top)) 12px 0;pointer-events:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:start}
 #time{position:fixed;inset:0 0 auto;height:6px;background:var(--sun);transform-origin:0 0}
 #time.low{background:#ff6b57}
-#best{font-size:17px;padding:10px 0 0 4px}
+#best{font-size:17px;line-height:1.2;padding:10px 0 0 4px}
 #now{text-align:center}
 #count{font-size:clamp(46px,8vh,72px);display:block}
 #where{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:var(--cream);border-radius:10px;padding:5px 12px;font:400 17px/1.2 var(--title)}
@@ -61,9 +61,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 #done{font-weight:600}
 .name{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.name label{flex:1 0 100%;font-weight:600}.name input{flex:1;font:600 17px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}.name input:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
 .name button{background:var(--cream);color:var(--ink);border:0}
-#rank{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+#rank{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}#rank button{flex:none;white-space:nowrap}
 .row button{padding:0 6px;white-space:nowrap}
-@media(min-width:760px) and (min-height:480px){#end{inset:0 0 0 auto;width:min(360px,44vw);align-content:center;border-top:0;border-left:10px solid var(--cream);padding:24px;animation:side .35s cubic-bezier(.2,.9,.3,1)}@keyframes side{from{transform:translateX(100%)}}}
+@media(min-width:760px) and (min-height:480px){.booth #best{font-size:24px}.booth #home header p{font-size:22px}.booth .prizes{font-size:21px}#end{inset:0 0 0 auto;width:min(360px,44vw);align-content:center;border-top:0;border-left:10px solid var(--cream);padding:24px;animation:side .35s cubic-bezier(.2,.9,.3,1)}@keyframes side{from{transform:translateX(100%)}}}
 @media(max-height:480px){#home header p{display:none}#pick img{max-width:44px}#home .wall{grid-template-columns:1.3fr 1fr;padding-block:10px;align-items:center}#home .row{grid-column:1/-1}h1{font-size:34px}.go{min-height:52px}}
 
 dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--cream);color:var(--ink);overflow:auto;user-select:text}
@@ -79,17 +79,52 @@ dialog h2{font:400 26px/1.2 var(--title);margin:0}
 #ranks .body{max-width:560px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:16px}
 #ranks p{margin:0}
 #ranks .name button{background:var(--brick);color:var(--cream)}
-#tops{list-style:none;margin:0;padding:0}
-#tops li{display:grid;grid-template-columns:3em 40px 1fr auto;align-items:center;gap:10px;padding:7px 12px;border-bottom:2px solid #eadfca;font-weight:600}
-#tops b,#tops i{font:400 19px/1.2 var(--title);font-variant-numeric:tabular-nums}#tops span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tops u{width:40px;aspect-ratio:1;border-radius:50%;background:#fff 50% 38%/142% auto no-repeat;box-shadow:0 0 0 2px #e3d3b5}
-#tops li.top{grid-template-columns:2.8em 64px 1fr auto;gap:14px;margin-bottom:8px;padding:10px 14px;border:0;border-radius:16px;background:var(--tint)}
-#tops li.top u{width:64px;box-shadow:0 0 0 4px var(--metal)}#tops li.top b,#tops li.top i{font-size:25px}#tops li.top span{font-size:19px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
-#tops .r1{--tint:#ffe08a;--metal:#d99a1c}#tops .r2{--tint:#dfe5ec;--metal:#8f9db0}#tops .r3{--tint:#f2cfb0;--metal:#b56a35}
-#tops li.r1{grid-template-columns:2.8em 80px 1fr auto}#tops li.r1 u{width:80px}#tops li.r1 b,#tops li.r1 i{font-size:30px}#tops li.r1 span{font-size:21px}
-@media(max-width:480px){#tops li.top{gap:11px;padding-inline:12px}#tops li.r1{grid-template-columns:2.8em 70px 1fr auto}#tops li.r1 u{width:70px}#tops li.r1 b,#tops li.r1 i{font-size:27px}#tops li.top span{font-size:17px}}
-#tops li.me{box-shadow:inset 0 0 0 3px var(--brick);border-radius:16px;border-color:transparent}#tops li.me:not(.top){background:#ffedb8}
-#tops li.far{margin-top:14px}
+.tops{list-style:none;margin:0;padding:0}
+.tops li{display:grid;grid-template-columns:3em 40px 1fr auto;align-items:center;gap:10px;padding:7px 12px;border-bottom:2px solid #eadfca;font-weight:600}
+.tops b,.tops i{font:400 19px/1.2 var(--title);font-variant-numeric:tabular-nums}.tops span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tops u{width:40px;aspect-ratio:1;border-radius:50%;background:#fff 50% 38%/142% auto no-repeat;box-shadow:0 0 0 2px #e3d3b5}
+.tops li.top{grid-template-columns:2.8em 64px 1fr auto;gap:14px;margin-bottom:8px;padding:10px 14px;border:0;border-radius:16px;background:var(--tint)}
+.tops li.top u{width:64px;box-shadow:0 0 0 4px var(--metal)}.tops li.top b,.tops li.top i{font-size:25px}.tops li.top span{font-size:19px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.tops .r1{--tint:#ffe08a;--metal:#d99a1c}.tops .r2{--tint:#dfe5ec;--metal:#8f9db0}.tops .r3{--tint:#f2cfb0;--metal:#b56a35}
+.tops li.r1{grid-template-columns:2.8em 80px 1fr auto}.tops li.r1 u{width:80px}.tops li.r1 b,.tops li.r1 i{font-size:30px}.tops li.r1 span{font-size:21px}
+@media(max-width:480px){.tops li.top{gap:11px;padding-inline:12px}.tops li.r1{grid-template-columns:2.8em 70px 1fr auto}.tops li.r1 u{width:70px}.tops li.r1 b,.tops li.r1 i{font-size:27px}.tops li.top span{font-size:17px}}
+.tops li.me{box-shadow:inset 0 0 0 3px var(--brick);border-radius:16px;border-color:transparent}.tops li.me:not(.top){background:#ffedb8}
+.tops li.far{margin-top:14px}
+
+/* 부스: 상품, 운영자 방, 큰 화면 순위판 */
+.prizes{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0;padding:0}
+.prizes li{display:flex;align-items:center;gap:9px;background:var(--cream);border-radius:12px;padding:6px 14px 6px 6px;font-weight:700}
+.prizes b{background:var(--brick);color:var(--cream);border-radius:8px;padding:6px 9px;font:400 1em/1 var(--title)}
+.prizes .first{background:var(--sun)}.prizes .first b{background:var(--ink)}
+#gift{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 16px}#gift b{display:block;font:400 26px/1.2 var(--title)}#gift small{font-size:15px;font-weight:600}
+#gift.yet{background:#00000029;color:var(--cream)}#gift.yet b{font-size:20px}
+#gate,#room{max-width:640px;margin:0 auto;padding:22px 16px 48px;display:grid;gap:14px}
+#staff button{background:var(--brick);border:0}#staff header button{background:transparent;border:2px solid #ffffff66}#staff .plain{background:#eadfca;color:var(--ink)}
+#staff p{margin:0}#staff h3{font:400 22px/1.2 var(--title);margin:18px 0 0}#staff h3:first-child{margin-top:0}
+#staff form{display:grid;gap:12px}#staff label{display:grid;gap:5px;font-weight:600}
+#staff input,#staff select{font:600 17px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;width:100%;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+#staff :is(input,select):focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+#staff .links{display:flex;flex-wrap:wrap;gap:10px}#staff .links>*{flex:1 1 180px}
+#staff a{color:var(--deep);font-weight:600}#staff a.btn{display:grid;place-items:center;min-height:48px;border-radius:14px;background:var(--brick);color:var(--cream);font:400 17px/1 var(--title);text-decoration:none}
+#goods{display:grid;gap:8px}#goods div{display:grid;grid-template-columns:84px auto 1fr;align-items:center;gap:10px;font-weight:600}
+#people{list-style:none;margin:0;padding:0}#people li{display:grid;grid-template-columns:3.2em 1fr auto;gap:2px 12px;align-items:center;padding:8px 0;border-bottom:2px solid #eadfca}
+#people b{font-weight:700;overflow-wrap:anywhere}#people small{grid-column:2;color:#5b6278;font-size:14px}#people time{font-variant-numeric:tabular-nums;color:#5b6278;font-size:15px}#people button{grid-area:1/3/3;min-height:44px}#people .no :is(b,small){opacity:.5;text-decoration:line-through}
+#show{position:fixed;inset:0;overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5vmin;padding:3.5vmin}
+#show .left{display:flex;flex-direction:column;align-items:center;text-align:center}
+#show h1{font-size:min(5.4vw,10.5vh)}#show .left>p{margin:1.6vmin 0 0;background:#fffc;border-radius:1.4vmin;padding:.9vmin 2vmin;font-weight:700;font-size:max(17px,2.9vmin)}
+#show .prizes{gap:1.2vmin;margin-top:1.6vmin;font-size:max(16px,2.7vmin)}
+#stage{flex:1;min-height:18vh;width:100%}
+#latest{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.6vmin;width:100%;background:var(--cream);border-radius:2vmin;padding:1.6vmin 2.2vmin;text-align:left}
+#latest u{width:max(52px,9vmin);aspect-ratio:1;border-radius:50%;background:#fff 50% 38%/142% auto no-repeat;box-shadow:0 0 0 .4vmin #e3d3b5}
+#latest small{display:block;font-weight:600;font-size:max(14px,2.1vmin);color:#5b6278}#latest b{font:400 max(21px,3.9vmin)/1.15 var(--title);overflow-wrap:anywhere}#latest i{font:400 max(27px,5.4vmin)/1 var(--title);text-align:right}#latest i small{font:600 max(14px,2.1vmin)/1.3 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--deep)}
+#latest.hot{background:var(--sun);animation:pop .5s cubic-bezier(.2,1.8,.4,1)}#latest.hot small{color:var(--ink)}
+#show .panel{display:flex;flex-direction:column;background:var(--cream);border-radius:2.4vmin;overflow:hidden}
+#show .panel header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--brick);color:var(--cream);padding:1.7vmin 2.8vmin}
+#show .panel h2{font:400 max(24px,4.4vmin)/1.15 var(--title);margin:0}#many{font-weight:600;font-size:max(16px,2.6vmin)}
+#line{flex:1;min-height:0;padding:1.4vmin 1.6vmin;overflow:auto;scrollbar-width:none}#line p{margin:0;height:100%;min-height:30vh;display:grid;place-items:center;text-align:center;font:400 max(20px,3.6vmin)/1.4 var(--title)}
+#line .tops{zoom:var(--k,1)}.tops li.just{animation:just 1s ease-in-out 6 alternate}@keyframes just{to{box-shadow:inset 0 0 0 4px var(--brick);border-radius:16px}}
+#offline{position:fixed;left:50%;bottom:1.5vmin;translate:-50% 0;margin:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 16px;font-weight:600}
+@media(max-aspect-ratio:1/1){#show{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#show h1{font-size:min(11vw,8vh)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -105,11 +140,11 @@ dialog h2{font:400 26px/1.2 var(--title);margin:0}
 </div>
 
 <main id="home">
-  <header><h1 class="outline">선문 캠퍼스 쌓기</h1><p>움직이는 층을 딱 맞게 내려놓으세요. 어긋난 만큼 잘려 나가요.</p></header>
+  <header><h1 class="outline">선문 캠퍼스 쌓기</h1><p id="lead">움직이는 층을 딱 맞게 내려놓으세요. 어긋난 만큼 잘려 나가요.</p><ul id="prizes" class="prizes" hidden></ul></header>
   <section class="wall">
     <div id="pick" role="radiogroup" aria-label="함께 오를 마스코트"></div>
     <button id="start" class="go">쌓기 시작</button>
-    <div class="row"><button id="open"></button><button id="ranking">순위표</button><button id="sound"></button></div>
+    <div class="row"><button id="open"></button><button id="ranking">순위표</button><button id="sound"></button><button id="staffed" hidden>운영자</button></div>
   </section>
 </main>
 
@@ -118,16 +153,40 @@ dialog h2{font:400 26px/1.2 var(--title);margin:0}
 <section id="end" class="wall sheet" hidden>
   <div class="top"><h2 id="score"></h2><p><span id="new">최고 기록!</span><br id="br"><span id="note"></span></p></div>
   <p id="done"></p>
+  <p id="gift" hidden></p>
   <form id="join" class="name" hidden><label for="nick">순위표에 올릴 별명 (10자까지)</label><input id="nick" maxlength="10" autocomplete="off" required><button>올리기</button></form>
   <div id="rank" hidden><span id="place" aria-live="polite"></span><button id="ranking2" type="button">순위표</button></div>
   <button id="again" class="go">다시 쌓기</button>
-  <div class="row"><button id="open2">도감</button><button id="copy">기록 복사</button><button id="back">처음으로</button></div>
+  <button id="next" hidden>다음 사람</button>
+  <div id="extras" class="row"><button id="open2">도감</button><button id="copy">기록 복사</button><button id="back">처음으로</button></div>
 </section>
 
 <dialog id="book" aria-labelledby="bt"><header><h2 id="bt"></h2><button id="close">닫기</button></header><ul id="list"></ul></dialog>
 <dialog id="ranks" aria-labelledby="rt"><header><h2 id="rt">순위표</h2><button id="close2">닫기</button></header>
-  <div class="body"><p id="total"></p><button id="retry" class="go" hidden>다시 불러오기</button><ol id="tops"></ol>
+  <div class="body"><p id="total"></p><button id="retry" class="go" hidden>다시 불러오기</button><ol id="tops" class="tops"></ol>
   <form id="rename" class="name" hidden><label for="nick2">내 별명</label><input id="nick2" maxlength="10" autocomplete="off" required><button>바꾸기</button></form></div></dialog>
+
+<dialog id="staff" aria-labelledby="st"><header><h2 id="st">운영자</h2><button id="close3">닫기</button></header>
+  <form id="gate"><p id="why"></p><label>운영자 비밀번호<input id="pass" type="password" autocomplete="off" required></label><button>들어가기</button><p id="gatesay" aria-live="polite"></p><a id="normal" href="./">일반 게임으로 가기</a></form>
+  <div id="room" hidden>
+    <h3>이 기기</h3>
+    <p id="state" aria-live="polite"></p>
+    <div class="links"><button id="full">전체 화면</button><a class="btn" href="?board" target="_blank" rel="noopener">큰 화면 순위판 열기</a><button id="leave" class="plain">이 기기에서 부스 끝내기</button></div>
+    <h3>이벤트</h3>
+    <form id="setup"><label>이벤트 이름<input id="title" maxlength="24" autocomplete="off" required></label><label>한 사람이 도전하는 횟수<select id="tries"><option value="1">1번</option><option value="2">2번</option><option value="3">3번</option><option value="4">4번</option><option value="5">5번</option></select></label>
+      <div id="goods" role="group" aria-label="층수별 상품"></div><p>상품을 줄이려면 층수와 이름을 모두 비워 두세요.</p><label>오늘 1등 상품 (없으면 비워 두세요)<input id="first" maxlength="12" autocomplete="off"></label><button>저장</button><p id="saysave" aria-live="polite"></p></form>
+    <h3>기록</h3>
+    <label>날짜<input id="day" type="date"></label><p id="sum" aria-live="polite"></p><ul id="people"></ul><button id="wipe" class="plain">오늘 기록 모두 숨기기</button>
+    <h3>비밀번호 바꾸기</h3>
+    <form id="newpass"><label>새 비밀번호 (8자 이상)<input id="pass2" minlength="8" maxlength="24" autocomplete="off" required></label><button>바꾸기</button><p id="saypass" aria-live="polite">바꾸면 다른 기기는 로그아웃돼요.</p></form>
+  </div></dialog>
+
+<section id="show" hidden>
+  <div class="left"><h1 class="outline">선문 캠퍼스 쌓기</h1><p id="event"></p><ul id="wins" class="prizes"></ul><div id="stage"></div>
+    <div id="latest" hidden><u id="lface"></u><div><small>방금 도전</small><b id="lname"></b></div><i><span id="lfloors"></span><small id="lnote"></small></i></div></div>
+  <div class="panel"><header><h2>오늘의 순위</h2><span id="many"></span></header><div id="line"></div></div>
+  <p id="offline" hidden>인터넷 연결을 기다리는 중이에요</p>
+</section>
 <p class="sr" id="live" aria-live="polite"></p>
 
 <script>window.RANK = { url: 'https://ndqbdmsttvixcgnnbncb.supabase.co', key: 'sb_publishable_gwBImpt6bXY6PrjiZl8Q9w_9yCu8TP-' }; // 순위표: Supabase 프로젝트 주소와 publishable 키. 비워 두면 순위표 없이 돌아간다</script>
@@ -164,9 +223,10 @@ function land(top, x, combo, n) { // 떨어진 층 x가 아래층 top 위에 어
 }
 
 /* ---------- 저장 ---------- */
-const KEY = 'campus-stack', save = { best: 0, built: {}, hero: 'haedal', mute: false };
-try { Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { }
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
+const Q = new URLSearchParams(location.search), WITH = window.RANK?.url && RANK.key && !window.claude ? (Q.has('board') ? 'board' : Q.has('booth') ? 'booth' : '') : ''; // 주소 끝에 ?booth는 부스 기기, ?board는 큰 화면 순위판
+const KEY = WITH ? 'campus-stack-booth' : 'campus-stack', save = { best: 0, built: {}, hero: 'haedal', mute: false }, bt = { key: '', queue: [], info: null, mute: false }; // 부스는 사람마다 새로 시작하므로 save를 남기지 않고 bt만 남긴다
+try { Object.assign(WITH ? bt : save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { } if (WITH) save.mute = bt.mute;
+const keep = () => { if (WITH === 'board') return; bt.mute = save.mute; try { localStorage.setItem(KEY, JSON.stringify(WITH ? bt : save)); } catch { } };
 
 /* ---------- 그림 ---------- */
 const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d', { alpha: false }), calm = matchMedia('(prefers-reduced-motion: reduce)'), pics = {};
@@ -220,22 +280,23 @@ function settle() {
   if (r.kind === 'exact') { S.exact++; cheer = clock + .5; play.exact(r.combo); buzz(12); say(r.combo > 1 ? `딱 맞음 ×${r.combo}` : '딱 맞음!', '#ffe27a'); burst(r.x, r.x + r.w, y); S.flash = clock; }
   else { bits.push({ b, i, ...r.off, y, vy: 0, a: 0, vx: x > t.x ? 50 : -50, va: x > t.x ? 2.4 : -2.4 }); crunch(clamp(r.off.w / 200, .08, .3)); if (r.off.w > 40) { say('아슬아슬', '#ffffff'); if (!calm.matches) shake = clock + .18; } }
   if (i === 4) { const id = B[b].id; S.done.push(b); save.built[id] = (save.built[id] || 0) + 1; keep(); play.built(); cheer = clock + 1.1; S.sign = { text: B[b].name + ' 완공!', until: clock + 1.5 }; $('live').textContent = `${B[b].name} 완공, ${S.floors.length}층`; burst(r.x, r.x + r.w, y, 26); }
+  const won = WITH && info().prizes.find(p => p.floors === S.floors.length); if (won && who.best < won.floors) { S.sign = { text: won.name + ' 당첨!', until: clock + 1.8 }; if (i !== 4) play.built(); cheer = clock + 1.1; burst(r.x, r.x + r.w, y, 26); }
   spawn();
 }
 function finish() {
   mode = 'over'; const n = S.floors.length, best = n > save.best, had = save.best; if (best) save.best = n; keep(); S.roof = { t: clock, b: top().b }; pic(B[top().b].id + '/roof');
   $('score').textContent = n + '층'; $('new').hidden = $('br').hidden = !best || !had; $('note').textContent = best ? (had ? `지난 최고 ${had}층` : '첫 기록이에요') : `최고 ${save.best}층`;
-  $('done').textContent = [S.done.length ? `건물 ${S.done.length}채 완공` : '다섯 층을 쌓으면 건물이 완공돼요', S.exact ? `딱 맞음 ${S.exact}번` : '', S.run > 1 ? `연속 ${S.run}번` : ''].filter(Boolean).join(' · '); $('live').textContent = `${n}층에서 끝났어요`;
+  $('done').textContent = [S.done.length ? `건물 ${S.done.length}채 완공` : '다섯 층을 쌓으면 건물이 완공돼요', S.exact ? `딱 맞음 ${S.exact}번` : '', S.run > 1 ? `연속 ${S.run}번` : ''].filter(Boolean).join(' · '); $('live').textContent = `${n}층에서 끝났어요`; if (WITH) scored(n);
   setTimeout(() => { if (mode === 'over') { enter(); show('end'); S.shown = clock; $('again').focus({ preventScroll: true }); } }, 900);
 }
 function say(text, color, len = .9) { words = [{ text, color, len, t: clock }]; }
 function burst(x0, x1, y, n = 12) { if (calm.matches) return; for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; petals.push({ x: s > 0 ? x1 : x0, y: y + Math.random() * FH, vx: s * (40 + Math.random() * 130), vy: 40 + Math.random() * 120, a: Math.random() * 6, t: clock, len: 1 + Math.random() * .6 }); } }
 
 /* ---------- 화면 글자 ---------- */
-function show(id) { for (const k of ['home', 'hud', 'pause', 'end']) $(k).hidden = k !== id; aim(true); }
-function hud() { const k = S.floors.length, b = B[building(k)]; $('count').textContent = k + '층'; const sign = S.sign; $('where').classList.toggle('built', !!sign); $('name').textContent = sign ? sign.text : b.name; document.querySelectorAll('#where i').forEach((e, i) => e.classList.toggle('on', i < k % 5)); $('best').textContent = save.best ? `최고 ${save.best}층` : ''; }
-function labels() { const n = B.filter(b => save.built[b.id]).length; $('ranking').hidden = !online(); $('open').textContent = `도감 ${n}/${B.length}`; $('sound').textContent = save.mute ? '소리 켜기' : '소리 끄기'; $('sound2').classList.toggle('off', save.mute); $('sound2').ariaLabel = $('sound').textContent; $('bt').textContent = `완공 도감 ${n}/${B.length}`; }
-function home() { mode = 'home'; fresh(5); S.roof = { t: -9, b: 0 }; labels(); show('home'); $('live').textContent = ''; }
+function show(id) { for (const k of ['home', 'hud', 'pause', 'end', 'show']) $(k).hidden = k !== id; aim(true); }
+function hud() { const k = S.floors.length, b = B[building(k)]; $('count').textContent = k + '층'; const sign = S.sign; $('where').classList.toggle('built', !!sign); $('name').textContent = sign ? sign.text : b.name; document.querySelectorAll('#where i').forEach((e, i) => e.classList.toggle('on', i < k % 5)); $('best').textContent = WITH ? goal(k) : save.best ? `최고 ${save.best}층` : ''; }
+function labels() { const n = B.filter(b => save.built[b.id]).length; $('ranking').hidden = !online() && !WITH; $('open').textContent = `도감 ${n}/${B.length}`; $('sound').textContent = save.mute ? '소리 켜기' : '소리 끄기'; $('sound2').classList.toggle('off', save.mute); $('sound2').ariaLabel = $('sound').textContent; $('bt').textContent = `완공 도감 ${n}/${B.length}`; }
+function home() { mode = 'home'; if (WITH) turn(); fresh(5); S.roof = { t: -9, b: 0 }; labels(); show(WITH === 'board' ? 'show' : 'home'); $('live').textContent = ''; }
 function pause() { if (mode !== 'play') return; mode = 'pause'; $('pause').hidden = false; $('resume').focus({ preventScroll: true }); }
 function resume() { if (mode !== 'pause') return; mode = 'play'; $('pause').hidden = true; document.activeElement?.blur(); wake(); }
 function book() {
@@ -243,14 +304,16 @@ function book() {
 }
 
 /* ---------- 순위표 (rank.sql과 짝) ---------- */
-const online = () => !!(window.RANK?.url && RANK.key && !window.claude);
-const me = () => { if (!save.id) { save.id = [...crypto.getRandomValues(new Uint8Array(16))].map(v => v.toString(16).padStart(2, '0')).join(''); keep(); } return save.id; };
+const online = () => !WITH && !!(window.RANK?.url && RANK.key && !window.claude);
+const uid = () => [...crypto.getRandomValues(new Uint8Array(16))].map(v => v.toString(16).padStart(2, '0')).join('');
+const me = () => { if (!save.id) { save.id = uid(); keep(); } return save.id; };
 async function ask(fn, args = {}) {
   const r = await fetch(`${RANK.url.replace(/\/+$/, '')}/rest/v1/rpc/stack_${fn}`, { method: 'POST', headers: { apikey: RANK.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout(10000) });
-  if (!r.ok) throw Object.assign(Error(fn), { refused: r.status < 500 }); return r.json();
+  const t = await r.text(); let v = null; try { v = JSON.parse(t); } catch { } if (!r.ok) throw Object.assign(Error(v?.message ?? fn), { refused: r.status < 500 }); return v;
 }
 const place = (text, button = '순위표') => { $('join').hidden = true; $('rank').hidden = false; $('place').textContent = text; $('ranking2').textContent = button; };
 async function enter() { // 끝난 판을 순위표에 올린다. 별명이 없으면 먼저 묻는다
+  if (WITH) return record();
   const s = S, n = s.floors.length; $('join').hidden = $('rank').hidden = true; if (!online()) return; if (!save.name) { $('join').hidden = false; return; }
   place('순위 확인 중'); let b, id = null;
   try { id = await s.ticket; if (id) b = await ask('submit', { p_run: id, p_player: me(), p_name: save.name, p_floors: n, p_hero: save.hero }).catch(e => { if (e.refused) return ask('board', { p_player: me() }); throw e; }); } catch { }
@@ -258,19 +321,105 @@ async function enter() { // 끝난 판을 순위표에 올린다. 별명이 없�
   if (b?.me) place(b.me.floors === n ? `${b.total}명 중 ${b.me.rank}위` : `내 최고 ${b.me.floors}층 · ${b.total}명 중 ${b.me.rank}위`); else place('순위표에 연결하지 못했어요', s.again ? '다시 올리기' : '순위표');
 }
 const named = v => { const n = v.trim().slice(0, 10); if (n) { save.name = n; keep(); } return n; };
+const row = (n, t, c) => { const li = document.createElement('li'), a = document.createElement('b'), s = document.createElement('span'), f = document.createElement('i'), u = document.createElement('u'), h = HEROES.find(h => h[0] === t.hero) ?? HEROES[0]; li.className = c; u.className = 'f-' + h[0]; u.role = 'img'; u.ariaLabel = h[1]; a.textContent = n + '위'; s.textContent = t.name; f.textContent = t.floors + '층'; li.append(a, u, s, f); return li; };
 function ranks(load) { // load: 순위표를 가져올 약속
   $('ranks').open || $('ranks').showModal(); $('ranks').scrollTop = 0; $('total').textContent = '불러오는 중'; $('retry').hidden = $('rename').hidden = true; $('tops').replaceChildren();
-  (load ?? ask('board', { p_player: me() })).then(b => {
-    const row = (n, t, c) => { const li = document.createElement('li'), a = document.createElement('b'), s = document.createElement('span'), f = document.createElement('i'), u = document.createElement('u'), h = HEROES.find(h => h[0] === t.hero) ?? HEROES[0]; li.className = c; u.className = 'f-' + h[0]; u.role = 'img'; u.ariaLabel = h[1]; a.textContent = n + '위'; s.textContent = t.name; f.textContent = t.floors + '층'; li.append(a, u, s, f); return li; };
+  (load ?? (WITH ? ask('booth_board').then(b => (news(b), { ...b, top: b.top.map(t => ({ ...t, me: t.id.replaceAll('-', '') === who.id })) })) : ask('board', { p_player: me() }))).then(b => {
     $('tops').replaceChildren(...b.top.map((t, i) => row(i + 1, t, (i < 3 ? `top r${i + 1} ` : '') + (t.me ? 'me' : ''))), ...(b.me && !b.top.some(t => t.me) ? [row(b.me.rank, b.me, 'me far')] : []));
     $('total').textContent = b.me ? `${b.total}명 중 나는 ${b.me.rank}위` : b.total ? `${b.total}명이 쌓았어요` : '아직 기록이 없어요. 첫 번째로 이름을 올려 보세요.'; $('rename').hidden = !b.me; if (b.me) $('nick2').value = b.me.name;
   }).catch(() => { $('total').textContent = '순위표에 연결하지 못했어요'; $('retry').hidden = false; });
 }
 
+/* ---------- 부스 이벤트 (booth.sql과 짝) ---------- */
+let who = null, sending = null, touched = 0, inside = false, nextText = '다음 사람'; // who: 지금 도전하는 사람
+const el = (tag, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; return e; };
+const info = () => bt.info ?? { title: '', prizes: [], first: '', tries: 2, top: [], total: 0 };
+const prize = n => info().prizes.filter(p => p.floors <= n).pop(), ahead = n => info().prizes.find(p => p.floors > n);
+const goal = k => { const p = ahead(k), t = info().top[0]; return p ? `${p.name}까지 ${p.floors - k}층` : t && t.floors >= k ? `1위까지 ${t.floors - k + 1}층` : t ? '지금 1위!' : ''; };
+function chips(ul) { const chip = (a, b, c) => { const li = el('li', '', c); li.append(el('b', a), b); return li; }; ul.replaceChildren(...info().prizes.map(p => chip(p.floors + '층 이상', p.name)), ...(info().first ? [chip('오늘 1등', info().first, 'first')] : [])); }
+function news(b) { const { me, ...rest } = b; bt.info = rest; keep(); if (WITH === 'booth') { $('lead').textContent = rest.title; $('prizes').hidden = false; chips($('prizes')); if (mode === 'home') aim(true); } }
+const refresh = () => ask('booth_board').then(news).catch(() => { });
+function turn() { who = { id: uid(), name: '', used: 0, best: 0 }; save.best = 0; save.built = {}; $('nick').value = ''; choose('haedal'); if (WITH === 'booth') { refresh(); flush(); } } // 다음 사람 차례
+function scored(n) { // 한 판이 끝난 직후: 받을 상품과 남은 횟수
+  who.used++; who.best = Math.max(who.best, n); touched = performance.now(); const p = prize(who.best), a = ahead(who.best), left = info().tries - who.used, g = $('gift'); g.hidden = !p && !a; g.className = p ? '' : 'yet';
+  g.replaceChildren(el('b', p ? `${p.name} 당첨!` : a ? `${a.name}까지 ${a.floors - who.best}층 남았어요` : ''), el('small', p ? (left > 0 && a ? `${a.name}까지는 ${a.floors - who.best}층 남았어요` : '이 화면을 운영자에게 보여 주세요') : '')); if (who.used === 1) $('note').textContent = '';
+}
+function ends(named) { const left = info().tries - who.used; $('again').hidden = !named || left <= 0; $('again').textContent = `한 번 더 도전 (${left}번 남음)`; $('next').hidden = false; $('next').className = named && left <= 0 ? 'go' : ''; $('next').textContent = nextText = named ? '다음 사람' : '올리지 않고 끝내기'; }
+async function record() {
+  const s = S; touched = performance.now(); S.shown = clock; $('join').hidden = !!who.name; $('rank').hidden = true; ends(!!who.name); if (!who.name) { setTimeout(() => $('nick').focus({ preventScroll: true })); return; }
+  if (!s.sent) { s.sent = uid(); bt.queue.push({ id: s.sent, person: who.id, name: who.name, floors: s.floors.length, hero: save.hero, at: Date.now() }); keep(); } // 먼저 기기에 적어 두고 보낸다
+  place('순위 확인 중', '오늘 순위'); const mine = (await flush())[s.sent]; if (S !== s || mode !== 'over') return;
+  place(mine?.rank ? (mine.rank === 1 ? '지금 1위예요!' : `오늘 ${info().total}명 중 ${mine.rank}위`) : mine ? '기록했어요' : '기기에 적어 뒀어요. 인터넷이 이어지면 올라가요', '오늘 순위');
+}
+const flush = () => sending ??= (async () => { // 기기에 적어 둔 기록을 차례로 보낸다. 같은 기록은 다시 보내도 한 번만 들어간다
+  await null; const tried = new Set(), got = {}, out = r => { bt.queue = bt.queue.filter(q => q.id !== r.id); };
+  for (let r; bt.key && (r = bt.queue.find(q => !tried.has(q.id)));) {
+    tried.add(r.id);
+    try { const b = await ask('booth_submit', { p_key: bt.key, p_id: r.id, p_person: r.person, p_name: r.name, p_floors: r.floors, p_hero: r.hero, p_ago: Math.max(0, Math.round((Date.now() - r.at) / 1000)) }); got[r.id] = b.me ?? {}; out(r); bt.lost = false; news(b); }
+    catch (e) { if (e.message === 'bad record') { out(r); keep(); } else { bt.lost = e.message === 'bad key'; break; } }
+  }
+  sending = null; waiting(); return got;
+})();
+function waiting() { const n = bt.queue.length; $('staffed').textContent = bt.lost ? '운영자 확인 필요' : n ? `운영자 (${n})` : '운영자'; $('state').textContent = bt.lost ? '로그인이 풀려서 기록을 올리지 못했어요. 지금 다시 보내는 중이에요.' : n ? `아직 못 올린 기록이 ${n}개 있어요. 인터넷이 이어지면 저절로 올라가요.` : '기록이 모두 올라갔어요.'; }
+
+/* 운영자 방: 열 때마다 비밀번호를 묻는다 */
+function staff() { inside = false; room(); $('pass').value = ''; $('gatesay').textContent = ''; $('why').textContent = bt.key ? '설정을 바꾸거나 기록을 고칠 수 있어요.' : '이 기기를 부스용으로 쓰려면 운영자 비밀번호를 넣어 주세요.'; $('staff').open || $('staff').showModal(); }
+function room() { $('gate').hidden = inside; $('room').hidden = !inside; $('close3').hidden = !bt.key; $('normal').hidden = !!bt.key; }
+function setup() { const i = info(); $('title').value = i.title; $('tries').value = i.tries; $('first').value = i.first; $('goods').replaceChildren(...[0, 1, 2, 3, 4].map(k => { const d = el('div'), f = el('input'), n = el('input'), p = i.prizes[k]; f.type = 'number'; f.min = 1; f.max = 500; f.inputMode = 'numeric'; f.value = p?.floors ?? ''; f.ariaLabel = `${k + 1}번째 상품 층수`; n.maxLength = 12; n.autocomplete = 'off'; n.value = p?.name ?? ''; n.placeholder = '상품 이름'; n.ariaLabel = `${k + 1}번째 상품 이름`; d.append(f, '층 이상', n); return d; })); }
+async function people() {
+  $('sum').textContent = '불러오는 중'; try {
+    const r = await ask('booth_list', { p_key: bt.key, p_day: $('day').value || null }); $('day').value = r.day; const on = r.people.filter(p => !p.hidden), off = r.people.length - on.length; $('sum').textContent = (on.length ? `${on.length}명이 ${on.reduce((a, p) => a + p.plays, 0)}판 도전했어요` : '이날 기록이 없어요') + (off ? ` (숨긴 사람 ${off}명)` : '');
+    $('people').replaceChildren(...r.people.map(p => { const li = el('li', '', p.hidden ? 'no' : ''), b = el('button', p.hidden ? '되살리기' : '숨기기', 'plain'); b.ariaLabel = `${p.name} 기록 ${b.textContent}`; b.onclick = async () => { b.disabled = true; try { news(await ask('booth_hide', { p_key: bt.key, p_person: p.id, p_hidden: !p.hidden })); people(); } catch { b.disabled = false; $('sum').textContent = '바꾸지 못했어요. 인터넷 연결을 확인해 주세요'; } };
+      li.append(el('time', new Date(p.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false })), el('b', p.name), b, el('small', [p.rank ? p.rank + '위' : '숨김', p.floors + '층', prize(p.floors)?.name ?? '상품 없음', p.plays + '판'].join(' · '))); return li; }));
+  } catch { $('sum').textContent = '기록을 불러오지 못했어요'; }
+}
+const twice = (b, sure, fn) => { const was = b.textContent; let t; b.onclick = () => { clearTimeout(t); if (b.textContent !== was) { b.textContent = was; fn(); } else { b.textContent = sure(); t = setTimeout(() => b.textContent = was, 5000); } }; }; // 되돌리기 어려운 일은 두 번 눌러야 한다
+function booth() {
+  document.body.classList.add('booth'); $('staffed').hidden = false; $('open').hidden = $('extras').hidden = true; $('ranking').textContent = '오늘 순위'; waiting(); if (bt.info) news(bt.info);
+  for (const t of ['pointerdown', 'keydown', 'input']) addEventListener(t, () => touched = performance.now(), true);
+  $('staffed').onclick = staff; $('close3').onclick = () => $('staff').close(); $('staff').oncancel = e => bt.key || e.preventDefault(); $('staff').onclose = () => { inside = false; bt.key || staff(); }; $('next').onclick = () => clock - S.shown > .8 && home();
+  $('gate').onsubmit = async e => {
+    e.preventDefault(); $('gatesay').textContent = '확인하는 중'; let r; try { r = await ask('booth_login', { p_pass: $('pass').value, p_key: bt.key || null }); } catch { } $('pass').value = '';
+    if (!r?.key) { $('gatesay').textContent = { wrong: '비밀번호가 달라요', wait: '여러 번 틀려서 잠깐 막혔어요. 10분 뒤에 다시 해 주세요', none: '아직 비밀번호가 정해지지 않았어요' }[r?.error] ?? '연결하지 못했어요. 인터넷을 확인해 주세요'; return; }
+    bt.key = r.key; bt.lost = false; keep(); inside = true; room(); waiting(); flush(); await refresh(); setup(); $('day').value = ''; people();
+  };
+  $('full').hidden = !document.fullscreenEnabled; $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { });
+  $('setup').onsubmit = async e => {
+    e.preventDefault(); const rows = [...$('goods').children].map(d => ({ floors: d.children[0].value.trim(), name: d.children[1].value.trim() })).filter(r => r.floors || r.name), fl = rows.map(r => +r.floors);
+    if (rows.some(r => !r.floors || !r.name)) { $('saysave').textContent = '층수와 상품 이름을 함께 넣어 주세요'; return; } if (new Set(fl).size < fl.length) { $('saysave').textContent = '층수가 같은 상품이 있어요'; return; }
+    $('saysave').textContent = '저장하는 중'; try { news(await ask('booth_save', { p_key: bt.key, p_title: $('title').value, p_prizes: rows, p_first: $('first').value, p_tries: +$('tries').value })); setup(); people(); $('saysave').textContent = '저장했어요'; } catch { $('saysave').textContent = '저장하지 못했어요. 인터넷 연결을 확인해 주세요'; }
+  };
+  $('day').onchange = people; twice($('wipe'), () => '한 번 더 누르면 숨겨요', async () => { try { news(await ask('booth_hide', { p_key: bt.key })); $('day').value = ''; people(); } catch { $('sum').textContent = '숨기지 못했어요. 인터넷 연결을 확인해 주세요'; } });
+  twice($('leave'), () => bt.queue.length ? `못 올린 기록 ${bt.queue.length}개가 사라져요. 한 번 더 누르면 끝내요` : '한 번 더 누르면 끝내요', async () => { await ask('booth_leave', { p_key: bt.key }).catch(() => { }); try { localStorage.removeItem(KEY); } catch { } location.href = './'; });
+  $('newpass').onsubmit = async e => { e.preventDefault(); try { await ask('booth_password', { p_key: bt.key, p_pass: $('pass2').value }); $('pass2').value = ''; $('saypass').textContent = '바꿨어요. 다른 기기는 새 비밀번호로 다시 들어가야 해요'; } catch (x) { $('saypass').textContent = x.message === 'bad password' ? '8자 이상으로 정해 주세요' : '바꾸지 못했어요. 인터넷 연결을 확인해 주세요'; } };
+  let beat = 0; setInterval(() => { // 사람이 그냥 가 버리면 처음 화면으로 돌아간다
+    const open = document.querySelector('dialog[open]'), quiet = (performance.now() - touched) / 1000; if (open) { if (bt.key && quiet > (open.id === 'staff' ? 300 : 60)) open.close(); return; }
+    const over = mode === 'over' && !$('end').hidden, left = over ? (who.name ? 45 : 90) - quiet : mode === 'pause' ? 60 - quiet : Infinity; if (over) $('next').textContent = nextText + (left <= 15 ? ` · ${Math.max(1, Math.ceil(left))}` : ''); if (left <= 0) return home();
+    if (++beat % 15 === 0 && (bt.queue.length || mode === 'home')) bt.queue.length ? flush() : refresh();
+  }, 1000);
+  if (!bt.key) staff();
+}
+
+/* 큰 화면 순위판: 4초마다 새로 읽는다 */
+const TEN = 690; // 열 줄이 다 찼을 때 순위표의 원래 높이
+function billboard() {
+  let old = '', seen; const fit = () => { const l = $('line'); $('show').style.setProperty('--k', clamp(Math.min((l.clientHeight - innerHeight * .03) / TEN, l.clientWidth / 400), innerWidth > innerHeight ? .5 : .85, 4)); }; // 휴대폰만 아래로 밀어서 본다 addEventListener('resize', fit); fit();
+  const paint = b => {
+    const hot = seen !== undefined && b.latest && b.latest.run !== seen; seen = b.latest?.run ?? null; $('event').textContent = b.title; chips($('wins')); $('many').textContent = b.total ? `${b.total}명 도전` : '';
+    const ol = el('ol', '', 'tops'); ol.append(...b.top.map((t, i) => row(i + 1, t, (i < 3 ? `top r${i + 1} ` : '') + (hot && t.id === b.latest.id ? 'just' : '')))); $('line').replaceChildren(b.top.length ? ol : el('p', '아직 기록이 없어요. 오늘의 첫 도전자가 되어 보세요!'));
+    const l = b.latest; $('latest').hidden = !l; if (l) { const h = HEROES.find(h => h[0] === l.hero) ?? HEROES[0]; $('lface').className = 'f-' + h[0]; $('lname').textContent = l.name; $('lfloors').textContent = l.floors + '층'; $('lnote').textContent = prize(l.floors) ? `${prize(l.floors).name} 당첨` : `오늘 ${l.rank}위`; }
+    fit(); $('latest').classList.remove('hot'); if (hot) { void $('latest').offsetWidth; $('latest').classList.add('hot'); setTimeout(() => seen === l.run && $('latest').classList.remove('hot'), 9000); burst(-FULL / 2, FULL / 2, high(), 40); }
+  };
+  (async function tick() { try { const b = await ask('booth_board'); $('offline').hidden = true; news(b); const v = JSON.stringify(b); if (v !== old) { old = v; paint(b); } } catch { $('offline').hidden = false; } setTimeout(tick, 4000); })();
+  $('show').ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => { });
+}
+const awake = () => WITH && !document.hidden && navigator.wakeLock?.request('screen').catch(() => { }); // 부스에서는 화면이 꺼지지 않게
+
 /* ---------- 카메라 ---------- */
 function aim(snap) {
   let x = 0, y, z = 1, cx = .5, base = H; const t = top();
-  if (mode === 'home') { const r = $('home').lastElementChild.getBoundingClientRect(), head = $('home').firstElementChild.getBoundingClientRect(); base = H - r.height; z = clamp((base - head.bottom - 14) * D / U / (5 * FH + 190), .45, 1.25); y = -34; }
+  if (WITH === 'board') { const r = $('stage').getBoundingClientRect(); base = r.bottom - 4; cx = (r.left + r.width / 2) / W; z = clamp((r.height - 10) * D / U / (5 * FH + 175), .1, 2); y = -20; }
+  else if (mode === 'home') { const r = $('home').lastElementChild.getBoundingClientRect(), head = $('home').firstElementChild.getBoundingClientRect(); base = H - r.height; z = clamp((base - head.bottom - 14) * D / U / (5 * FH + 190), .45, 1.25); y = -34; }
   else if (mode === 'over') {
     const e = $('end').getBoundingClientRect(), wide = e.height > H * .9, room = $('end').hidden ? (W >= 760 && H >= 480 ? 0 : H * .42) : wide ? 0 : e.height, side = W >= 760 && H >= 480 ? Math.min(360, W * .44) : 0, tall = S.floors.length * FH + t.w * .26; base = H - room; const x0 = Math.min(...S.floors.map(f => f.x)), x1 = Math.max(...S.floors.map(f => f.x + f.w)); z = clamp(Math.min((base - 34 - 74 - 22) / tall, (base - 34 - 22) / (tall + 92), (W - side - 32) / (x1 - x0)) * D / U, .02, 1.1); cx = (W - side) / 2 / W; y = -34 * D / U / z; x = (x0 + x1) / 2; // 기운 탑도 다 보이게
   } else { const k = blockFocus(); x = k; y = Math.max(-GROUND, high() - H * D / U * .44); }
@@ -365,7 +514,7 @@ addEventListener('contextmenu', e => e.target === cv && e.preventDefault()); doc
 const mute = () => { save.mute = !save.mute; keep(); wake(); labels(); play.exact(3); };
 $('start').onclick = start; $('again').onclick = () => clock - S.shown > .4 && start(); /* 연타하다 바로 다시 시작되지 않게 */ $('stop').onclick = pause; $('resume').onclick = resume; $('quit').onclick = $('back').onclick = home; $('open').onclick = $('open2').onclick = book; $('close').onclick = () => $('book').close(); $('sound').onclick = mute; $('sound2').onclick = e => { mute(); e.currentTarget.blur(); };
 $('ranking').onclick = $('retry').onclick = () => ranks(); $('ranking2').onclick = () => S.again ? enter() : ranks(); $('close2').onclick = () => $('ranks').close();
-$('join').onsubmit = e => { e.preventDefault(); if (named($('nick').value)) enter(); }; $('rename').onsubmit = e => { e.preventDefault(); const n = named($('nick2').value); if (n) ranks(ask('rename', { p_player: me(), p_name: n })); };
+$('join').onsubmit = e => { e.preventDefault(); if (WITH) { who.name = $('nick').value.trim().slice(0, 10); if (who.name) record(); } else if (named($('nick').value)) enter(); }; $('rename').onsubmit = e => { e.preventDefault(); const n = named($('nick2').value); if (n) ranks(ask('rename', { p_player: me(), p_name: n })); };
 $('copy').onclick = async () => { const s = `선문 캠퍼스 쌓기 ${S.floors.length}층` + (S.done.length ? ` · 완공 ${S.done.map(b => B[b].name).join(', ')}` : ''); let ok = true; try { await navigator.clipboard.writeText(s); } catch { ok = false; } $('copy').textContent = ok ? '복사했어요' : '복사 안 됨'; setTimeout(() => $('copy').textContent = '기록 복사', 1600); };
 const choose = id => { save.hero = HEROES.some(h => h[0] === id) ? id : 'haedal'; for (const p of ['stand', 'wave', 'jump']) pic(`mascot/${save.hero}-${p}`); document.querySelectorAll('#pick button').forEach(b => { const on = b.dataset.id === save.hero; b.ariaChecked = on; b.tabIndex = on ? 0 : -1; }); };
 document.head.append(Object.assign(document.createElement('style'), { textContent: HEROES.map(h => `.f-${h[0]}{background-image:url(${url(`mascot/${h[0]}-stand`)})!important}`).join('') })); // 순위표 얼굴
@@ -374,13 +523,13 @@ $('pick').onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; 
 
 /* ---------- 시작 ---------- */
 function boot(was) {
-  preload(0); far.forEach(f => pic(f[0] + '/full')); choose(save.hero); home(); size(); aim(true);
+  preload(0); far.forEach(f => pic(f[0] + '/full')); choose(save.hero); home(); size(); aim(true); if (WITH) { WITH === 'board' ? billboard() : booth(); awake(); document.addEventListener('visibilitychange', awake); }
   if (was?.floors?.length) { S = { ...S, ...was, roof: null, drop: null, t0: clock }; S.floors.forEach(f => pic(`${B[f.b].id}/floor-${f.i + 1}`)); preload(building(S.floors.length)); mode = 'play'; hud(); show('hud'); pause(); } // 새 판이 올라와도 쌓던 탑을 잇는다
   new ResizeObserver(() => { size(); aim(true); frame(true); }).observe(cv); document.fonts?.ready.then(() => aim(true)); requestAnimationFrame(step);
 }
 window.claude?.hot?.snapshot?.(() => /play|pause/.test(mode) ? { floors: S.floors, order: S.order, combo: S.combo, run: S.run, exact: S.exact, done: S.done, first: S.first } : {});
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) globalThis.stackGame = { period, exact, limit, swing, land, FULL, SWING, save, drop, blockAt, home, start, get S() { return S; }, get mode() { return mode; }, get clock() { return clock; }, cam }; // 확인용
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) globalThis.stackGame = { period, exact, limit, swing, land, FULL, SWING, save, drop, blockAt, home, start, bt, get who() { return who; }, get S() { return S; }, get mode() { return mode; }, get clock() { return clock; }, cam }; // 확인용
 }
 </script>
 </body>
